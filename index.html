@@ -9,6 +9,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:#090713;
@@ -16,6 +17,7 @@ body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   min-height:100vh;
 }
+
 .app{
   max-width:600px;
   min-height:100vh;
@@ -27,61 +29,93 @@ body{
   display:flex;
   flex-direction:column;
 }
+
 header{
   display:flex;
   align-items:center;
   justify-content:space-between;
   padding:8px 2px 20px;
 }
-.brand{display:flex;align-items:center;gap:11px}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
 .logo{
-  width:40px;height:40px;border-radius:14px;
-  display:grid;place-items:center;
+  width:40px;
+  height:40px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
   background:linear-gradient(135deg,#a66cff,#5630a8);
   box-shadow:0 0 25px #995cff66;
-  font-size:22px;font-weight:700;
+  font-size:22px;
+  font-weight:700;
 }
+
 .name{font-size:19px;font-weight:700}
 .status{font-size:11px;color:#a89bbd;margin-top:3px}
 .online{color:#8ce5b5}
+
 .menu{
   border:1px solid #ffffff18;
-  background:#ffffff0b;color:white;
-  border-radius:12px;padding:10px 13px;
+  background:#ffffff0b;
+  color:white;
+  border-radius:12px;
+  padding:10px 13px;
 }
+
 .tabs{
-  display:flex;gap:8px;
-  padding:5px;background:#ffffff09;
+  display:flex;
+  gap:8px;
+  padding:5px;
+  background:#ffffff09;
   border:1px solid #ffffff12;
   border-radius:15px;
 }
+
 .tab{
-  flex:1;padding:12px 8px;
-  border:0;border-radius:11px;
-  color:#a99dbb;background:transparent;
-  font-size:13px;font-weight:600;
+  flex:1;
+  padding:12px 8px;
+  border:0;
+  border-radius:11px;
+  color:#a99dbb;
+  background:transparent;
+  font-size:13px;
+  font-weight:600;
 }
+
 .tab.active{
   color:white;
   background:linear-gradient(120deg,#7844c9,#493080);
   box-shadow:0 4px 18px #8049c944;
 }
+
 .character{
-  flex:1;min-height:400px;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
+  flex:1;
+  min-height:400px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
   text-align:center;
   position:relative;
   overflow:hidden;
 }
+
 .orb{
-  width:230px;height:230px;
+  width:230px;
+  height:230px;
   border-radius:50%;
   position:absolute;
   background:radial-gradient(circle,#9a60ed2c,transparent 68%);
   filter:blur(8px);
   animation:breathe 4s infinite ease-in-out;
+  pointer-events:none;
 }
+
 .avatar{
   position:relative;
   width:100%;
@@ -91,9 +125,7 @@ header{
   display:flex;
   align-items:center;
   justify-content:center;
-  border:0;
   background:transparent;
-  box-shadow:none;
   animation:shinFloat 4s ease-in-out infinite;
 }
 
@@ -102,198 +134,244 @@ header{
   height:100%;
   object-fit:contain;
   border-radius:0;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:transform .4s ease;
 }
-  display:flex;align-items:center;justify-content:center;
-  border-radius:110px;
-  background:linear-gradient(160deg,#a879e922,#38205c22);
-  border:1px solid #c39bff35;
-  box-shadow:0 0 55px #9b5bff22,inset 0 0 35px #a36cff12;
-}
-.avatar-symbol{
-  font-size:75px;
-  color:#d5b9ff;
-  text-shadow:0 0 35px #a56cff;
-}
+
 .avatar-note{
-  position:absolute;bottom:22px;
-  color:#b6a4ce;font-size:11px;
+  position:absolute;
+  bottom:22px;
+  color:#b6a4ce;
+  font-size:11px;
   letter-spacing:2px;
+  pointer-events:none;
 }
+
 .greeting{
-  position:relative;margin-top:25px;
-  font-size:25px;font-weight:650;
+  position:relative;
+  margin-top:25px;
+  font-size:25px;
+  font-weight:650;
 }
+
 .subtitle{
-  position:relative;margin-top:9px;
-  font-size:13px;color:#a99bbd;
+  position:relative;
+  margin-top:9px;
+  font-size:13px;
+  color:#a99bbd;
   line-height:1.6;
 }
+
 .chat{
   display:none;
-  flex:1;min-height:400px;
+  flex:1;
+  min-height:400px;
   flex-direction:column;
   padding:18px 2px;
 }
+
 .messages{
-  flex:1;overflow-y:auto;
-  display:flex;flex-direction:column;gap:13px;
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
   padding-bottom:15px;
 }
+
 .message{
-  max-width:85%;padding:12px 15px;
-  border-radius:17px;font-size:14px;
-  line-height:1.55;white-space:pre-wrap;
+  max-width:85%;
+  padding:12px 15px;
+  border-radius:17px;
+  font-size:14px;
+  line-height:1.55;
+  white-space:pre-wrap;
 }
+
 .shin-message{
   align-self:flex-start;
-  background:#ffffff0e;border:1px solid #ffffff12;
+  background:#ffffff0e;
+  border:1px solid #ffffff12;
   border-bottom-left-radius:5px;
 }
+
 .user-message{
   align-self:flex-end;
   background:linear-gradient(135deg,#7041b5,#493080);
   border-bottom-right-radius:5px;
 }
+
 .input-area{
-  display:flex;gap:9px;
+  display:flex;
+  gap:9px;
   padding:10px;
   border-radius:17px;
   border:1px solid #ffffff20;
   background:#ffffff0b;
 }
+
 .input-area input{
-  flex:1;min-width:0;
-  border:0;outline:0;
-  color:white;background:transparent;
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  color:white;
+  background:transparent;
   font-size:14px;
 }
+
 .input-area input::placeholder{color:#887b9d}
+
 .send{
-  width:42px;height:42px;border:0;
-  border-radius:13px;color:white;
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:13px;
+  color:white;
   background:linear-gradient(135deg,#9b60ed,#6038a7);
   font-size:19px;
 }
+
 footer{
-  padding:15px 0 5px;text-align:center;
-  font-size:10px;color:#746987;
+  padding:15px 0 5px;
+  text-align:center;
+  font-size:10px;
+  color:#746987;
 }
+
 @keyframes breathe{
   0%,100%{transform:scale(.9);opacity:.6}
   50%{transform:scale(1.12);opacity:1}
-}@keyframes shinFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
 }
 
-.avatar {
-  animation: shinFloat 4s ease-in-out infinite;
-  transition: transform 0.4s ease;
+@keyframes shinFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -12px}
 }
 
-.avatar:hover {
-  transform: scale(1.04);
-}
 @media(max-height:700px){
   .character,.chat{min-height:320px}
-  .avatar{width:175px;height:220px}
+  .avatar{
+    min-height:300px;
+    height:55vh;
+  }
 }
 </style>
 </head>
 
 <body>
 <div class="app">
-  <header>
-    <div class="brand">
-      <div class="logo">S</div>
-      <div>
-        <div class="name">Shin AI</div>
-        <div class="status"><span class="online">●</span> Always here with you</div>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <div class="name">Shin AI</div>
+      <div class="status">
+        <span class="online">●</span> Always here with you
       </div>
     </div>
-    <button class="menu" onclick="switchMode('chat')">Chat</button>
-  </header>
+  </div>
 
-  <nav class="tabs">
-    <button class="tab active" id="characterTab"
-      onclick="switchMode('character')">✧ Shin</button>
-    <button class="tab" id="chatTab"
-      onclick="switchMode('chat')">♡ Trò chuyện</button>
-  </nav>
+  <button class="menu" onclick="switchMode('chat')">Chat</button>
+</header>
 
-  <section class="character" id="characterView">
-    <div class="orb"></div>
-    <div class="avatar">
-<img
-  id="shinCharacter"
-  src="9FCC6ED5-23B8-49D0-9507-6316D60DBBD5.png"
-  alt="Shin"
-  onclick="touchShin()"
-  style="width:100%;height:100%;object-fit:contain;cursor:pointer;touch-action:manipulation;"
->
-  <div class="avatar-note">YOUR AI COMPANION</div>
-</div>
-    <div class="greeting">Xin chào, anh.</div>
-    <div class="subtitle">
-      Em là Shin.<br>
-      Có điều gì muốn kể với em không?
+<nav class="tabs">
+  <button class="tab active" id="characterTab"
+    onclick="switchMode('character')">✧ Shin</button>
+
+  <button class="tab" id="chatTab"
+    onclick="switchMode('chat')">♡ Trò chuyện</button>
+</nav>
+
+<section class="character" id="characterView">
+  <div class="orb"></div>
+
+  <div class="avatar">
+    <img
+      id="shinCharacter"
+      src="9FCC6ED5-23B8-49D0-9507-6316D60DBBD5.png"
+      alt="Shin"
+      onclick="touchShin()"
+    >
+    <div class="avatar-note">YOUR AI COMPANION</div>
+  </div>
+
+  <div class="greeting">Xin chào, anh.</div>
+
+  <div class="subtitle">
+    Em là Shin.<br>
+    Có điều gì muốn kể với em không?
+  </div>
+</section>
+
+<section class="chat" id="chatView">
+  <div class="messages" id="messages">
+    <div class="message shin-message">
+      Em đây, anh muốn trò chuyện về điều gì nào? ✨
     </div>
-  </section>
+  </div>
 
-  <section class="chat" id="chatView">
-    <div class="messages" id="messages">
-      <div class="message shin-message">
-        Em đây, anh muốn trò chuyện về điều gì nào? ✨
-      </div>
-    </div>
-    <form class="input-area" id="form">
-      <input id="input" type="text"
-        placeholder="Nhắn gì đó cho Shin..." autocomplete="off">
-      <button class="send" type="submit">➤</button>
-    </form>
-  </section>
+  <form class="input-area" id="form">
+    <input
+      id="input"
+      type="text"
+      placeholder="Nhắn gì đó cho Shin..."
+      autocomplete="off"
+    >
+    <button class="send" type="submit">➤</button>
+  </form>
+</section>
 
-  <footer>SHIN AI · A LITTLE WORLD OF OUR OWN</footer>
+<footer>SHIN AI · A LITTLE WORLD OF OUR OWN</footer>
+
 </div>
 
 <script src="script.js"></script>
+
 <script>
 function switchMode(mode){
   const character = mode === "character";
+
   document.getElementById("characterView").style.display =
     character ? "flex" : "none";
+
   document.getElementById("chatView").style.display =
     character ? "none" : "flex";
-  document.getElementById("characterTab").classList.toggle("active",character);
-  document.getElementById("chatTab").classList.toggle("active",!character);
+
+  document.getElementById("characterTab").classList.toggle(
+    "active",character
+  );
+
+  document.getElementById("chatTab").classList.toggle(
+    "active",!character
+  );
 }
-<script>
-function touchShin() {
+
+function touchShin(){
   const shin = document.getElementById("shinCharacter");
 
-  shin.style.transition = "transform 0.4s ease";
   shin.style.transform = "scale(1.05)";
 
-  setTimeout(() => {
+  setTimeout(function(){
     shin.style.transform = "scale(1)";
-  }, 400);
+  },400);
 
   const messages = [
-    "Nào",
-    "Đừng có chạm",
-    "Đi ra đi~~ ✨",
+    "Anh vừa chạm vào em đấy à? ♡",
+    "Hihi, anh muốn trêu em sao?",
+    "Em đây, anh gọi em à? ✨",
     "Anh đang chú ý đến em đấy nhé!"
   ];
 
-  const message = messages[Math.floor(Math.random() * messages.length)];
+  const randomMessage =
+    messages[Math.floor(Math.random()*messages.length)];
 
-  const greeting = document.querySelector(".greeting");
-  if (greeting) greeting.textContent = message;
+  document.querySelector(".greeting").textContent =
+    randomMessage;
 }
 </script>
+
 </body>
 </html>
