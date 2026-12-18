@@ -84,7 +84,25 @@ header{
 }
 .avatar{
   position:relative;
-  width:220px;height:290px;
+  width:100%;
+  height:65vh;
+  min-height:430px;
+  max-height:720px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  animation:shinFloat 4s ease-in-out infinite;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:0;
+}
   display:flex;align-items:center;justify-content:center;
   border-radius:110px;
   background:linear-gradient(160deg,#a879e922,#38205c22);
