@@ -1,29 +1,16 @@
 
 const express = require("express");
 const cors = require("cors");
-const OpenAI = require("openai");
 
 const app = express();
 
-const allowedOrigins = [
-  "https://3yhk.github.io"
-];
-
 app.use(cors({
-  origin: function(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Origin not allowed"));
-    }
-  }
+  origin: [
+    "https://3yhk.github.io"
+  ]
 }));
 
 app.use(express.json({ limit: "20kb" }));
-
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-});
 
 const SHIN_PERSONALITY = `
 Bạn là Shin, một cô gái AI có cá tính riêng.
@@ -102,15 +89,51 @@ app.post("/chat", async (req, res) => {
       });
     }
 
-    const response = await client.responses.create({
-      model: "gpt-4.1-mini",
-      instructions: SHIN_PERSONALITY,
-      input: validMessages
-    });
+    if (!process.env.GROQ_API_KEY) {
+      return res.status(500).json({
+        error: "Chưa cấu hình GROQ_API_KEY trên Render."
+      });
+    }
 
-    res.json({
-      reply: response.output_text
-    });
+    const response = await fetch(
+      "https://api.groq.com/openai/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "llama-3.3-70b-versatile",
+          messages: [
+            {
+              role: "system",
+              content: SHIN_PERSONALITY
+            },
+            ...validMessages
+          ],
+          temperature: 0.7,
+          max_tokens: 1024
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("Groq error:", data);
+      return res.status(response.status).json({
+        error: data.error?.message || "Groq đang gặp sự cố."
+      });
+    }
+
+    const reply = data.choices?.[0]?.message?.content;
+
+    if (!reply) {
+      throw new Error("Groq không trả về nội dung.");
+    }
+
+    res.json({ reply });
 
   } catch (error) {
     console.error("Shin AI error:", error.message);
