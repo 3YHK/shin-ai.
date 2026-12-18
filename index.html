@@ -163,6 +163,22 @@ footer{
 @keyframes breathe{
   0%,100%{transform:scale(.9);opacity:.6}
   50%{transform:scale(1.12);opacity:1}
+}@keyframes shinFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.avatar {
+  animation: shinFloat 4s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.04);
 }
 @media(max-height:700px){
   .character,.chat{min-height:320px}
