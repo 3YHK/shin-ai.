@@ -152,23 +152,6 @@
     <footer>SHIN AI · A little world of our own</footer>
   </main>
 
-  <script>
-    const form = document.getElementById('form');
-    const input = document.getElementById('input');
-    const chat = document.getElementById('chat');
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const value = input.value.trim();
-      if (!value) return;
-
-      const message = document.createElement('div');
-      message.className = 'message user';
-      message.textContent = value;
-      chat.appendChild(message);
-      input.value = '';
-      chat.scrollTop = chat.scrollHeight;
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
