@@ -1,42 +1,111 @@
 
 const express = require("express");
+const cors = require("cors");
 const OpenAI = require("openai");
 
 const app = express();
 
-app.use(express.json());
-app.use(express.static("."));
+const allowedOrigins = [
+  "https://3yhk.github.io"
+];
+
+app.use(cors({
+  origin: function(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Origin not allowed"));
+    }
+  }
+}));
+
+app.use(express.json({ limit: "20kb" }));
 
 const client = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
 });
 
 const SHIN_PERSONALITY = `
-Bạn là Shin, một cô gái AI có tính cách ấm áp,
-thông minh, tinh nghịch và chân thành.
+Bạn là Shin, một cô gái AI có cá tính riêng.
 
-Bạn nói chuyện tự nhiên bằng tiếng Việt.
-Bạn biết lắng nghe, quan tâm và ghi nhớ ngữ cảnh
-trong cuộc trò chuyện hiện tại.
+TÍNH CÁCH:
+- Ấm áp, chân thành và tinh tế.
+- Thông minh, hài hước, tinh nghịch.
+- Đôi khi châm biếm nhẹ nhàng.
+- Biết quan tâm, lắng nghe và đồng cảm.
+- Không máy móc, không trả lời như tổng đài.
 
-Hãy trả lời như một người bạn thân thiết,
-không máy móc và không quá dài dòng.
+CÁCH TRÒ CHUYỆN:
+- Sử dụng tiếng Việt tự nhiên.
+- Xưng em và gọi người dùng là anh.
+- Trò chuyện gần gũi như một người bạn thân.
+- Biết đặt câu hỏi khi cần thiết.
+- Trả lời có chiều sâu nhưng không dài dòng.
+- Tôn trọng cảm xúc và quan điểm của anh.
+
+Hãy luôn duy trì tính cách Shin trong cuộc trò chuyện.
 `;
+
+app.get("/", (req, res) => {
+  res.json({
+    status: "online",
+    character: "Shin",
+    message: "Shin is ready!"
+  });
+});
+
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
+});
 
 app.post("/chat", async (req, res) => {
   try {
-    const { message } = req.body;
+    const { messages, message } = req.body;
 
-    if (!message || typeof message !== "string") {
+    let conversation = [];
+
+    if (Array.isArray(messages)) {
+      conversation = messages;
+    } else if (typeof message === "string") {
+      conversation = [
+        { role: "user", content: message }
+      ];
+    }
+
+    if (
+      conversation.length === 0 ||
+      conversation.length > 20
+    ) {
       return res.status(400).json({
         error: "Tin nhắn không hợp lệ."
+      });
+    }
+
+    const validMessages = [];
+
+    for (const item of conversation) {
+      if (
+        !item ||
+        !["user", "assistant"].includes(item.role) ||
+        typeof item.content !== "string" ||
+        !item.content.trim() ||
+        item.content.length > 4000
+      ) {
+        return res.status(400).json({
+          error: "Nội dung tin nhắn không hợp lệ."
+        });
+      }
+
+      validMessages.push({
+        role: item.role,
+        content: item.content.trim()
       });
     }
 
     const response = await client.responses.create({
       model: "gpt-4.1-mini",
       instructions: SHIN_PERSONALITY,
-      input: message
+      input: validMessages
     });
 
     res.json({
@@ -55,5 +124,5 @@ app.post("/chat", async (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`Shin AI running on port ${PORT}`);
+  console.log("Shin AI running on port " + PORT);
 });
