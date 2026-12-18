@@ -11,20 +11,50 @@ function addMessage(text, type) {
   chat.scrollTop = chat.scrollHeight;
 }
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const text = input.value.trim();
-
   if (!text) return;
 
   addMessage(text, "user");
   input.value = "";
 
-  setTimeout(function() {
+  const loading = document.createElement("div");
+  loading.className = "message";
+  loading.textContent = "Shin đang suy nghĩ...";
+  chat.appendChild(loading);
+
+  try {
+    const response = await fetch(
+      "https://shin-ai.onrender.com/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: text
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    loading.remove();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Có lỗi xảy ra.");
+    }
+
+    addMessage(data.reply, "message");
+
+  } catch (error) {
+    loading.remove();
     addMessage(
-      "Em nghe đây. Anh kể tiếp cho em nhé. ❤️",
+      "Anh ơi, em đang gặp sự cố kết nối. Anh thử lại nhé.",
       "message"
     );
-  }, 600);
+    console.error(error);
+  }
 });
