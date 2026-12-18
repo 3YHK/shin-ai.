@@ -5,9 +5,7 @@ const cors = require("cors");
 const app = express();
 
 app.use(cors({
-  origin: [
-    "https://3yhk.github.io"
-  ]
+  origin: ["https://3yhk.github.io"]
 }));
 
 app.use(express.json({ limit: "20kb" }));
@@ -91,7 +89,7 @@ app.post("/chat", async (req, res) => {
 
     if (!process.env.GROQ_API_KEY) {
       return res.status(500).json({
-        error: "Chưa cấu hình GROQ_API_KEY trên Render."
+        error: "Chưa cấu hình GROQ_API_KEY."
       });
     }
 
@@ -104,7 +102,7 @@ app.post("/chat", async (req, res) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
+          model: "openai/gpt-oss-120b",
           messages: [
             {
               role: "system",
@@ -113,7 +111,7 @@ app.post("/chat", async (req, res) => {
             ...validMessages
           ],
           temperature: 0.7,
-          max_tokens: 1024
+          max_completion_tokens: 1024
         })
       }
     );
@@ -122,6 +120,7 @@ app.post("/chat", async (req, res) => {
 
     if (!response.ok) {
       console.error("Groq error:", data);
+
       return res.status(response.status).json({
         error: data.error?.message || "Groq đang gặp sự cố."
       });
