@@ -274,6 +274,29 @@ function switchMode(mode){
   document.getElementById("characterTab").classList.toggle("active",character);
   document.getElementById("chatTab").classList.toggle("active",!character);
 }
+<script>
+function touchShin() {
+  const shin = document.getElementById("shinCharacter");
+
+  shin.style.transition = "transform 0.4s ease";
+  shin.style.transform = "scale(1.05)";
+
+  setTimeout(() => {
+    shin.style.transform = "scale(1)";
+  }, 400);
+
+  const messages = [
+    "Nào",
+    "Đừng có chạm",
+    "Đi ra đi~~ ✨",
+    "Anh đang chú ý đến em đấy nhé!"
+  ];
+
+  const message = messages[Math.floor(Math.random() * messages.length)];
+
+  const greeting = document.querySelector(".greeting");
+  if (greeting) greeting.textContent = message;
+}
 </script>
 </body>
 </html>
