@@ -7,369 +7,264 @@
 <meta name="theme-color" content="#090713">
 <title>Shin AI</title>
 
+<script type="module"
+src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+</script>
+
 <style>
 *{box-sizing:border-box}
 
 body{
-  margin:0;
-  background:#090713;
-  color:#fff;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;
-}
-
-.app{
-  max-width:600px;
-  min-height:100vh;
-  margin:auto;
-  padding:20px 17px;
-  background:
-    radial-gradient(ellipse at 50% 25%,#38205c55,transparent 55%),
-    #090713;
-  display:flex;
-  flex-direction:column;
+ margin:0;
+ background:#090713;
+ color:white;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
 header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:8px 2px 20px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
+ height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 20px;
+ border-bottom:1px solid #ffffff15;
 }
 
 .logo{
-  width:40px;
-  height:40px;
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,#a66cff,#5630a8);
-  box-shadow:0 0 25px #995cff66;
-  font-size:22px;
-  font-weight:700;
+ font-size:23px;
+ font-weight:bold;
+ letter-spacing:2px;
+ color:#d5b5ff;
 }
 
-.name{font-size:19px;font-weight:700}
-.status{font-size:11px;color:#a89bbd;margin-top:3px}
-.online{color:#8ce5b5}
-
-.menu{
-  border:1px solid #ffffff18;
-  background:#ffffff0b;
-  color:white;
-  border-radius:12px;
-  padding:10px 13px;
+.status{
+ font-size:12px;
+ color:#9d83c5;
 }
 
-.tabs{
-  display:flex;
-  gap:8px;
-  padding:5px;
-  background:#ffffff09;
-  border:1px solid #ffffff12;
-  border-radius:15px;
+nav{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ padding:15px;
 }
 
-.tab{
-  flex:1;
-  padding:12px 8px;
-  border:0;
-  border-radius:11px;
-  color:#a99dbb;
-  background:transparent;
-  font-size:13px;
-  font-weight:600;
+nav button{
+ background:#211735;
+ color:#cdb6ed;
+ border:1px solid #684b91;
+ border-radius:25px;
+ padding:10px 24px;
+ font-size:14px;
 }
 
-.tab.active{
-  color:white;
-  background:linear-gradient(120deg,#7844c9,#493080);
-  box-shadow:0 4px 18px #8049c944;
+nav button.active{
+ background:#8153b8;
+ color:white;
+}
+
+main{
+ max-width:900px;
+ margin:auto;
+ padding:10px 16px 30px;
 }
 
 .character{
-  flex:1;
-  min-height:400px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  position:relative;
-  overflow:hidden;
+ width:100%;
+ height:65vh;
+ min-height:400px;
+ max-height:720px;
+ position:relative;
+ overflow:hidden;
+ border:1px solid #a77be344;
+ border-radius:24px;
+ background:radial-gradient(ellipse at center,#34204d 0%,#100c1e 65%,#090713 100%);
 }
 
-.orb{
-  width:230px;
-  height:230px;
-  border-radius:50%;
-  position:absolute;
-  background:radial-gradient(circle,#9a60ed2c,transparent 68%);
-  filter:blur(8px);
-  animation:breathe 4s infinite ease-in-out;
-  pointer-events:none;
+model-viewer{
+ width:100%;
+ height:100%;
+ background:transparent;
+ --poster-color:transparent;
 }
 
-.avatar{
-  position:relative;
-  width:100%;
-  height:65vh;
-  min-height:430px;
-  max-height:720px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:transparent;
-  animation:shinFloat 4s ease-in-out infinite;
+.hint{
+ position:absolute;
+ bottom:15px;
+ left:0;
+ right:0;
+ text-align:center;
+ color:#c5a9e8;
+ font-size:12px;
+ pointer-events:none;
 }
 
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  border-radius:0;
-  cursor:pointer;
-  touch-action:manipulation;
-  transition:transform .4s ease;
+.welcome{
+ text-align:center;
+ padding:22px 10px;
 }
 
-.avatar-note{
-  position:absolute;
-  bottom:22px;
-  color:#b6a4ce;
-  font-size:11px;
-  letter-spacing:2px;
-  pointer-events:none;
+.welcome h2{
+ color:#e4ccff;
+ margin:0 0 8px;
 }
 
-.greeting{
-  position:relative;
-  margin-top:25px;
-  font-size:25px;
-  font-weight:650;
-}
-
-.subtitle{
-  position:relative;
-  margin-top:9px;
-  font-size:13px;
-  color:#a99bbd;
-  line-height:1.6;
+.welcome p{
+ color:#a99ab9;
+ font-size:14px;
 }
 
 .chat{
-  display:none;
-  flex:1;
-  min-height:400px;
-  flex-direction:column;
-  padding:18px 2px;
+ display:none;
 }
 
-.messages{
-  flex:1;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:13px;
-  padding-bottom:15px;
+.chatbox{
+ min-height:350px;
+ max-height:55vh;
+ overflow-y:auto;
+ padding:15px;
+ border:1px solid #ffffff20;
+ border-radius:18px;
+ background:#110d1d;
+ margin-bottom:15px;
 }
 
-.message{
-  max-width:85%;
-  padding:12px 15px;
-  border-radius:17px;
-  font-size:14px;
-  line-height:1.55;
-  white-space:pre-wrap;
+#form{
+ display:flex;
+ gap:9px;
 }
 
-.shin-message{
-  align-self:flex-start;
-  background:#ffffff0e;
-  border:1px solid #ffffff12;
-  border-bottom-left-radius:5px;
+#input{
+ flex:1;
+ min-width:0;
+ background:#211735;
+ color:white;
+ border:1px solid #76569d;
+ border-radius:25px;
+ padding:14px 17px;
+ outline:none;
+ font-size:15px;
 }
 
-.user-message{
-  align-self:flex-end;
-  background:linear-gradient(135deg,#7041b5,#493080);
-  border-bottom-right-radius:5px;
-}
-
-.input-area{
-  display:flex;
-  gap:9px;
-  padding:10px;
-  border-radius:17px;
-  border:1px solid #ffffff20;
-  background:#ffffff0b;
-}
-
-.input-area input{
-  flex:1;
-  min-width:0;
-  border:0;
-  outline:0;
-  color:white;
-  background:transparent;
-  font-size:14px;
-}
-
-.input-area input::placeholder{color:#887b9d}
-
-.send{
-  width:42px;
-  height:42px;
-  border:0;
-  border-radius:13px;
-  color:white;
-  background:linear-gradient(135deg,#9b60ed,#6038a7);
-  font-size:19px;
+#form button{
+ background:#8054b5;
+ border:0;
+ color:white;
+ border-radius:25px;
+ padding:0 20px;
+ font-size:15px;
 }
 
 footer{
-  padding:15px 0 5px;
-  text-align:center;
-  font-size:10px;
-  color:#746987;
+ text-align:center;
+ color:#77668c;
+ font-size:11px;
+ padding:20px;
 }
 
-@keyframes breathe{
-  0%,100%{transform:scale(.9);opacity:.6}
-  50%{transform:scale(1.12);opacity:1}
-}
-
-@keyframes shinFloat{
-  0%,100%{translate:0 0}
-  50%{translate:0 -12px}
-}
-
-@media(max-height:700px){
-  .character,.chat{min-height:320px}
-  .avatar{
-    min-height:300px;
-    height:55vh;
-  }
+@media(max-width:600px){
+ .character{
+  height:62vh;
+  min-height:350px;
+ }
 }
 </style>
 </head>
 
 <body>
-<div class="app">
 
 <header>
-  <div class="brand">
-    <div class="logo">S</div>
-    <div>
-      <div class="name">Shin AI</div>
-      <div class="status">
-        <span class="online">●</span> Always here with you
-      </div>
-    </div>
-  </div>
-
-  <button class="menu" onclick="switchMode('chat')">Chat</button>
+ <div class="logo">SHIN AI</div>
+ <div class="status">● ONLINE</div>
 </header>
 
-<nav class="tabs">
-  <button class="tab active" id="characterTab"
-    onclick="switchMode('character')">✧ Shin</button>
+<nav>
+ <button id="characterBtn" class="active"
+ onclick="switchMode('character')">Shin 3D</button>
 
-  <button class="tab" id="chatTab"
-    onclick="switchMode('chat')">♡ Trò chuyện</button>
+ <button id="chatBtn"
+ onclick="switchMode('chat')">Trò chuyện</button>
 </nav>
 
-<section class="character" id="characterView">
-  <div class="orb"></div>
+<main>
 
-  <div class="avatar">
-    <img
-      id="shinCharacter"
-      src="9FCC6ED5-23B8-49D0-9507-6316D60DBBD5.png"
-      alt="Shin"
-      onclick="touchShin()"
-    >
-    <div class="avatar-note">YOUR AI COMPANION</div>
-  </div>
+<section id="characterView">
 
-  <div class="greeting">Xin chào, anh.</div>
+ <div class="character">
 
-  <div class="subtitle">
-    Em là Shin.<br>
-    Có điều gì muốn kể với em không?
-  </div>
+  <model-viewer
+   id="shinModel"
+   src="https://drive.google.com/uc?export=download&id=1U7xymNMyIAI5uTr7UP7O_8J2gUEHTKws"
+   alt="Shin - nhân vật 3D"
+   camera-controls
+   touch-action="pan-y"
+   auto-rotate
+   rotation-per-second="15deg"
+   shadow-intensity="1"
+   exposure="1"
+   environment-image="neutral"
+   interaction-prompt="auto">
+  </model-viewer>
+
+  <div class="hint">Chạm và kéo để xoay Shin ✨</div>
+
+ </div>
+
+ <div class="welcome">
+  <h2>Xin chào anh ❤️</h2>
+  <p>Em là Shin. Em đang ở đây để trò chuyện cùng anh.</p>
+ </div>
+
 </section>
 
-<section class="chat" id="chatView">
-  <div class="messages" id="messages">
-    <div class="message shin-message">
-      Em đây, anh muốn trò chuyện về điều gì nào? ✨
-    </div>
-  </div>
+<section id="chatView" class="chat">
 
-  <form class="input-area" id="form">
-    <input
-      id="input"
-      type="text"
-      placeholder="Nhắn gì đó cho Shin..."
-      autocomplete="off"
-    >
-    <button class="send" type="submit">➤</button>
-  </form>
+ <div class="chatbox" id="chat">
+  <div>Shin: Em đây, anh muốn nói chuyện gì với em?</div>
+ </div>
+
+ <form id="form">
+  <input id="input"
+   type="text"
+   placeholder="Nói gì đó với Shin..."
+   autocomplete="off"
+   required>
+
+  <button type="submit">Gửi</button>
+ </form>
+
 </section>
 
-<footer>SHIN AI · A LITTLE WORLD OF OUR OWN</footer>
+</main>
 
-</div>
+<footer>
+SHIN AI · YOUR DIGITAL COMPANION
+</footer>
 
 <script src="script.js"></script>
 
 <script>
 function switchMode(mode){
-  const character = mode === "character";
 
-  document.getElementById("characterView").style.display =
-    character ? "flex" : "none";
+ const character=document.getElementById("characterView");
+ const chat=document.getElementById("chatView");
 
-  document.getElementById("chatView").style.display =
-    character ? "none" : "flex";
+ const characterBtn=document.getElementById("characterBtn");
+ const chatBtn=document.getElementById("chatBtn");
 
-  document.getElementById("characterTab").classList.toggle(
-    "active",character
-  );
+ if(mode==="chat"){
+  character.style.display="none";
+  chat.style.display="block";
 
-  document.getElementById("chatTab").classList.toggle(
-    "active",!character
-  );
-}
+  characterBtn.classList.remove("active");
+  chatBtn.classList.add("active");
+ }else{
+  character.style.display="block";
+  chat.style.display="none";
 
-function touchShin(){
-  const shin = document.getElementById("shinCharacter");
-
-  shin.style.transform = "scale(1.05)";
-
-  setTimeout(function(){
-    shin.style.transform = "scale(1)";
-  },400);
-
-  const messages = [
-    "Anh vừa chạm vào em đấy à? ♡",
-    "Hihi, anh muốn trêu em sao?",
-    "Em đây, anh gọi em à? ✨",
-    "Anh đang chú ý đến em đấy nhé!"
-  ];
-
-  const randomMessage =
-    messages[Math.floor(Math.random()*messages.length)];
-
-  document.querySelector(".greeting").textContent =
-    randomMessage;
+  characterBtn.classList.add("active");
+  chatBtn.classList.remove("active");
+ }
 }
 </script>
 
